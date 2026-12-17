@@ -1,0 +1,14 @@
+{
+  "source": "Zeng, Cai, Li, Cao, Zhang. Learning Image-adaptive 3D Lookup Tables for High Performance Photo Enhancement in Real-time. IEEE TPAMI, 2020. arXiv 2009.14468.",
+  "how_read": "Values copied from the HTML copy of the paper at ar5iv.labs.arxiv.org (Table 2 and Table 3). I did not read the PDF, so the table numbers and values are as that copy shows them.",
+  "setting": "FiveK, 480p, expert C as target, 4,500 pairs to train and 500 to test, pairwise training. Delta E* is the paper's colour difference; I did not check which formula it uses.",
+  "table_3_ours": {"psnr": 25.21, "ssim": 0.922, "delta_e": 7.61},
+  "table_2_ablation": {
+    "N=1 without CNN": {"psnr": 20.37, "ssim": 0.852, "delta_e": 13.47},
+    "N=1": {"psnr": 23.15, "ssim": 0.884, "delta_e": 9.83},
+    "N=2": {"psnr": 24.86, "ssim": 0.917, "delta_e": 8.07},
+    "N=3": {"psnr": 25.21, "ssim": 0.922, "delta_e": 7.61},
+    "N=4": {"psnr": 25.26, "ssim": 0.924, "delta_e": 7.58},
+    "N=5": {"psnr": 25.29, "ssim": 0.926, "delta_e": 7.54}
+  }
+}

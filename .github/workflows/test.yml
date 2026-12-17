@@ -25,7 +25,7 @@ jobs:
         run: |
           python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
           python -m pip install -e ".[dev]"
-      - name: Tests (drawn pictures and a tiny stand-in student, no photo, no network, no GPU)
+      - name: Tests (drawn pictures and a tiny untrained predictor, no photo, no network, no GPU)
         run: python -m pytest -q
       - name: Break the code on purpose and check the tests notice
         run: python tools/mutants.py

@@ -105,3 +105,11 @@ def test_torch_gradient_reaches_the_table():
     lut = torch.from_numpy(random_lut(4)).double().requires_grad_(True)
     x = torch.from_numpy(random_img(3, 3)).double().permute(2, 0, 1)[None]
     assert torch.autograd.gradcheck(lambda t: apply_lut_torch(x, t), (lut,))
+
+
+def test_torch_handles_inputs_of_exactly_one_and_zero():
+    lut = random_lut(5, 11)
+    img = np.array([[[1.0, 1.0, 1.0], [0.0, 0.0, 0.0], [1.0, 0.0, 1.0]]], dtype=np.float32)
+    t = apply_lut_torch(torch.from_numpy(img).permute(2, 0, 1)[None], torch.from_numpy(lut))[0].permute(1, 2, 0).numpy()
+    np.testing.assert_allclose(t, apply_lut_np(img, lut), atol=1e-6)
+    np.testing.assert_allclose(t[0, 0], lut[4, 4, 4], atol=1e-6)

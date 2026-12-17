@@ -87,3 +87,40 @@ def test_auto_levels_stretches():
     out = auto_levels(dull)
     assert out.min() <= 3 and out.max() >= 252
     assert auto_levels(dull).dtype == np.uint8
+
+
+def test_smoothness_sees_every_axis():
+    for axis in range(3):
+        shape = [1, 1, 1, 1, 1]
+        shape[axis + 1] = 5
+        lut = np.zeros((1, 5, 5, 5, 3), np.float32) + np.arange(5, dtype=np.float32).reshape(shape)
+        assert float(smoothness(torch.from_numpy(lut))) == pytest.approx(1.0)  # a step of 1 along one axis only
+
+
+def test_grey_world_limits_its_gain_and_makes_no_nans_on_black():
+    tint = np.zeros((10, 10, 3), np.uint8)
+    tint[..., 0] = 10
+    tint[..., 1:] = 100
+    assert grey_world(tint)[..., 0].max() <= 20  # a gain of 7 would be needed; it is held to 2
+    with np.errstate(all="raise"):
+        np.testing.assert_array_equal(grey_world(np.zeros((5, 5, 3), np.uint8)), 0)
+        np.testing.assert_array_equal(grey_world_auto_levels(np.zeros((5, 5, 3), np.uint8)), 0)
+
+
+def test_metrics_refuse_pictures_of_different_shape_even_when_they_could_broadcast():
+    a = np.zeros((4, 4, 3), np.uint8)
+    with pytest.raises(ValueError):
+        psnr(a, np.zeros((4, 1, 3), np.uint8))
+
+
+def test_gain_table_is_per_channel():
+    from adaptivelut.banding import gain_lut
+    lut = gain_lut(3.0, n=9)
+    f = lut[:, 0, 0, 0]
+    np.testing.assert_allclose(lut[2, 5, 7], [f[2], f[5], f[7]])
+
+
+def test_zero_controls_leave_even_a_bad_table_alone():
+    from adaptivelut.controls import apply_controls
+    lut = np.random.default_rng(0).random((5, 5, 5, 3)).astype(np.float32) * 3 - 1
+    np.testing.assert_array_equal(apply_controls(lut), lut)
