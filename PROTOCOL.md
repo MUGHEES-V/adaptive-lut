@@ -89,3 +89,10 @@ tuning pictures and writes `results/rehearsal.json`. Nothing is changed after th
 - The rehearsal also shows what to expect for marks 7 and 9: on tuning pictures the cap lowers the dark-corner banding score
   by about 13 percent (mark 7 asks for 30) and raises the score just above the corner by about 0.12 (mark 9 allows 0.1).
   I am not changing the marks or the cap. If the held-out run gives the same, those two are missed and reported as missed.
+
+## Note at publication, 17 December 2026
+
+- The command line loaded PyTorch through `thumbnail`, which lived in `predictor.py`. The function moved, unchanged, to
+  `adaptivelut/thumb.py`, and a test checks that the command line's modules load without PyTorch. No figure changes.
+- `tools/fetch_data.py` now names a fixed revision of the Hugging Face copy instead of `main`. The four files were hashed
+  again against the values in the script and all match.

@@ -5,6 +5,9 @@ adjust it with signed strength controls and a limit on how steeply the table lif
 
 ![Three dull, dark stand-ins for raw renderings, the same pictures after the predicted table, and the published photos](media/before-after.jpg)
 
+The middle column uses the frozen shadow cap of 3.0 (`--shadow-limit 3`). The command line applies no cap unless asked,
+and on the test pictures the two differ by 0.017 dB on average.
+
 This follows Zeng et al., "Learning Image-adaptive 3D Lookup Tables for High Performance Photo Enhancement in Real-time"
 (TPAMI 2020). I wrote the trilinear interpolation, the tables, the predictor, the training loop, the controls and the
 banding measure myself, in NumPy and PyTorch. On the 498 held-out FiveK pictures the predicted table beats the untouched
@@ -13,8 +16,9 @@ input by 5.7 dB and a one-table version by 2.3 dB. The part meant to stop bandin
 ## Results
 
 One held-out run, made after the settings were frozen. The pass marks were written first, in [PROTOCOL.md](PROTOCOL.md).
-Twelve of the fourteen were met and two were missed. Every figure here is printed by `tools/tables.py` from
-`results/heldout.json` (and `results/paper.json` for the paper's figures).
+Twelve of the fourteen were met and two were missed. Every table here is printed by `tools/tables.py` from
+`results/heldout.json` (and `results/paper.json` for the paper's figures). The other figures in the text come from the
+same files, `results/tuning.json`, the training logs and the scripts named.
 
 **Accuracy.** 498 test pictures of MIT-Adobe FiveK, input against expert C, 8-bit outputs:
 
@@ -39,7 +43,7 @@ over pictures from one training run each, so I have no spread across seeds.
 for N = 3 on FiveK at 480p, with 4,500 pairs to train and 500 to test (Table 3), and 20.37, 0.852 and 13.47 for one
 table without the network (Table 2, the nearest to my N = 1). I copied these from an HTML copy of the paper, not the PDF.
 My numbers use a different copy of FiveK (512 pixels on the long side, a rendering I could not check against theirs),
-the copy's own split of 4,500 and 498 pictures, 30,000 steps on 256 x 256 squashed training copies, and CIEDE2000, not
+the copy's own split of 4,500 and 498 pictures (250 of the 4,500 kept for tuning, so 4,250 for training), 30,000 steps on 256 x 256 squashed training copies, and CIEDE2000, not
 whichever ΔE\* the paper uses. My N = 3 is 1.7 dB below the paper's. I do not know how much of that is the data and how
 much is my training.
 
@@ -87,8 +91,8 @@ or would raise the table's slope gradually. I did not build it.
 - The predictor sees a 256 x 256 squash of the photo. Photos with unusual aspect ratios were not tested separately.
 - The demonstration inputs are my own dull stand-ins made from published photos (1.5 stops down, colour washed out a
   little). They look like the training inputs; they are not FiveK pictures.
-- It changes a good photo too. The failure picture shows two well-exposed photos sent in as they are, the two that the
-  table changed most of the five. The bathroom gets a stronger yellow cast and the dining room goes darker and more orange.
+- It changes a good photo too. The failure picture shows two well-exposed photos sent in as they are (corrected with the
+  cap of 3.0, as in the first picture), the two that the table changed most of the five. The bathroom gets a stronger yellow cast and the dining room goes darker and more orange.
 
 ![Two well-exposed photos sent in as they are, before and after](media/failure.jpg)
 
@@ -154,11 +158,12 @@ To repeat the measurements: `tools/fetch_data.py`, `tools/prepare.py`, `tools/tr
 
 ## What was run, December 2026
 
-- 75 tests and 54 of 54 mutants, on Windows with Python 3.12. The workflow in `.github/workflows/test.yml` (Python 3.11
-  and 3.13) has not yet run on GitHub.
+- 75 tests and 54 of 54 mutants, on Windows with Python 3.12, and the same on GitHub's Linux machines with Python 3.11
+  and 3.13 ([run 50107087689](https://github.com/MUGHEES-V/adaptive-lut/actions/runs/50107087689), 17 December 2026).
 - After the held-out run, one fix that changes no figure: the command line loaded PyTorch through the thumbnail function,
   which the base install does not have. The function moved, unchanged, to `thumb.py`, and a test now checks that the
-  command line's modules load without PyTorch. The command line was then run once by hand with the trained model.
+  command line's modules load without PyTorch. The command line was then run once by hand with the trained model and with
+PyTorch blocked from loading, and it finished.
 - Two short pilot runs (2,000 steps) on the tuning pictures before the marks were written; then two training runs of 30,000
   steps (3.8 and 2.4 minutes); tuning of one setting on 250 pictures (`results/tuning.json`); a rehearsal on those
   pictures (`results/rehearsal.json`) that caught a fault in my own check for mark 11; the held-out run once
