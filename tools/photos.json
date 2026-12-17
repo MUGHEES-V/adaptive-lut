@@ -1,0 +1,62 @@
+[
+ {
+  "file": "room-a.jpg",
+  "title": "Interior, Duncan House, Polymath Park, Acme, PA - 53005322727.jpg",
+  "author": "w_lemay",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3AInterior%2C_Duncan_House%2C_Polymath_Park%2C_Acme%2C_PA_-_53005322727.jpg",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Interior%2C_Duncan_House%2C_Polymath_Park%2C_Acme%2C_PA_-_53005322727.jpg",
+  "width": 3024,
+  "height": 4032,
+  "sha256": "f46fe2f8daf2bd72aee745289acb84638bd139746fba96bcce7191ebc530b051"
+ },
+ {
+  "file": "room-f.jpg",
+  "title": "Interior, Duncan House, Polymath Park, Acme, PA - 53006287455.jpg",
+  "author": "w_lemay",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3AInterior%2C_Duncan_House%2C_Polymath_Park%2C_Acme%2C_PA_-_53006287455.jpg",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Interior%2C_Duncan_House%2C_Polymath_Park%2C_Acme%2C_PA_-_53006287455.jpg",
+  "width": 4032,
+  "height": 3024,
+  "sha256": "b23d08388fac1cc9b6fa4a6cf7f1fda23a474bf2e0edb1e48c2c4e1a4bb59284"
+ },
+ {
+  "file": "house-a.jpg",
+  "title": "Camp-Schweller House, Main Street, Wellington, OH - 54431365212.jpg",
+  "author": "w_lemay",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3ACamp-Schweller_House%2C_Main_Street%2C_Wellington%2C_OH_-_54431365212.jpg",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Camp-Schweller_House%2C_Main_Street%2C_Wellington%2C_OH_-_54431365212.jpg",
+  "width": 3792,
+  "height": 2843,
+  "sha256": "0254d0a2fac8b2cfdce9f3a19a02937c19668a6d0ba0a5a9c93802ebf73e92af"
+ },
+ {
+  "file": "room-d.jpg",
+  "title": "Sustainable Kitchen - Flickr - Jeremy Levine Design.jpg",
+  "author": "Jeremy Levine from Los Angeles, United States",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3ASustainable_Kitchen_-_Flickr_-_Jeremy_Levine_Design.jpg",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/54/Sustainable_Kitchen_-_Flickr_-_Jeremy_Levine_Design.jpg",
+  "width": 3892,
+  "height": 2586,
+  "sha256": "f67775649163198a0f2490507d5bb9f30786ae45424afa411f2cdd558a4f65fc"
+ },
+ {
+  "file": "sky-a.jpg",
+  "title": "A dip in the road in F\u00c3\u00a4rlev.jpg",
+  "author": "W.carter",
+  "licence": "CC0",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File%3AA_dip_in_the_road_in_F%C3%A4rlev.jpg",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/ae/A_dip_in_the_road_in_F%C3%A4rlev.jpg",
+  "width": 4925,
+  "height": 2770,
+  "sha256": "242277090148fdc8b984f6b4b4fa43cd9a299396eb7dd656d5c00f6e44badada"
+ }
+]
