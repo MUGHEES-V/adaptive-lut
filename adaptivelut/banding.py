@@ -11,7 +11,7 @@ import numpy as np
 
 from .trilinear import apply_lut_np
 
-DARK_CODES = 64  # codes 0..63 of 255, the darkest quarter
+DARK_CODES = 32  # codes 0..32 of 255, the darkest eighth (inputs up to 0.125, the same corner the shadow limit works on)
 
 
 def grey_response(lut: np.ndarray) -> np.ndarray:
@@ -20,20 +20,21 @@ def grey_response(lut: np.ndarray) -> np.ndarray:
     return np.clip(np.rint(apply_lut_np(ramp, lut)[0] * 255.0), 0, 255).astype(np.uint8)
 
 
-def banding_score(lut: np.ndarray, codes: int = DARK_CODES) -> float:
-    """Mean number of output levels skipped per input step, over the darkest `codes` codes.
+def banding_score(lut: np.ndarray, codes: int = DARK_CODES, first: int = 0) -> float:
+    """Mean number of output levels skipped per input step, over `codes` input steps from code `first`
+    (the default is the darkest 32 steps).
 
     For each of the three channels, step = out[c + 1] - out[c]. A skipped level is a step above 1, so the
     score is the mean of max(step - 1, 0). Output going down counts as 0 here (a different fault, not
     banding). The identity scores 0. A table with a slope of 4 in the shadows scores about 3.
     """
-    out = grey_response(lut)[: codes + 1].astype(np.int32)
+    out = grey_response(lut)[first: first + codes + 1].astype(np.int32)
     step = np.diff(out, axis=0)
     return float(np.maximum(step - 1, 0).mean())
 
 
-def gain_lut(gain: float, knee: float = 0.25, n: int = 33) -> np.ndarray:
-    """A table that multiplies dark values by `gain` up to `knee` (0.25 covers the darkest 64 codes), then runs straight to white.
+def gain_lut(gain: float, knee: float = 0.125, n: int = 33) -> np.ndarray:
+    """A table that multiplies dark values by `gain` up to `knee` (0.125 covers the darkest 32 codes), then runs straight to white.
     Each output channel depends on its own input channel only. gain 1 is the identity."""
     if not gain > 0:
         raise ValueError("gain must be positive")

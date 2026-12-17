@@ -30,3 +30,9 @@ def test_the_limit_lowers_the_score():
 def test_gain_lut_checks_its_input():
     with pytest.raises(ValueError):
         gain_lut(0)
+
+
+def test_first_moves_the_window():
+    lut = gain_lut(4.0)  # steep below 0.125 (code 32), gentle above
+    assert banding_score(lut, first=40) < banding_score(lut)
+    assert banding_score(lut, first=40, codes=32) < 1.0

@@ -97,8 +97,8 @@ def limit_shadow_gain(lut: np.ndarray, limit: float, steps: int = DARK_STEPS) ->
     """Cap the slope of the table near black at `limit`.
 
     Inside the dark corner (the first steps + 1 entries on each axis), each entry is rebuilt from the
-    black entry outward, along each axis in turn, with every step up clipped to between 0 and
-    limit / (N - 1). The sweep is repeated until the cap holds. Entries outside the corner are not
+    black entry outward, along each axis in turn, with every step up held to
+    limit / (N - 1). Steps that go down are left as they are. The sweep is repeated until the cap holds. Entries outside the corner are not
     moved, so the slope just past the corner can be larger than before. A limit below 0 is refused.
     """
     if not limit > 0.0:
@@ -113,7 +113,7 @@ def limit_shadow_gain(lut: np.ndarray, limit: float, steps: int = DARK_STEPS) ->
             corner = np.moveaxis(corner, axis, 0)
             rebuilt = corner.copy()
             for i in range(1, k):
-                rebuilt[i] = rebuilt[i - 1] + np.clip(corner[i] - corner[i - 1], 0.0, cap)
+                rebuilt[i] = rebuilt[i - 1] + np.minimum(corner[i] - corner[i - 1], cap)
             corner = np.moveaxis(rebuilt, 0, axis)
         if _corner_gain(corner, n) <= limit * (1 + 1e-6):
             break

@@ -128,3 +128,16 @@ def test_the_limit_works_on_a_random_table_and_refuses_bad_limits():
     for bad in (0, -1, float("nan")):
         with pytest.raises(ValueError):
             limit_shadow_gain(lut, bad)
+
+
+def test_the_limit_holds_on_many_random_tables_and_keeps_falling_steps():
+    for seed in range(30):
+        lut = table(100 + seed, 33) * np.float32(0.7) + np.float32(0.05)
+        for g in (1.0, 2.0, 5.0):
+            out = limit_shadow_gain(lut, g)
+            assert shadow_gain(out) <= g + 1e-5, (seed, g)
+            assert out.min() >= 0 and out.max() <= 1
+    down = identity_lut(33).copy()
+    down[:5, :5, :5, 0] = down[:5, :5, :5, 0][::-1]  # red falls along the red axis near black
+    assert shadow_gain(limit_shadow_gain(down, 3.0)) <= 3.0 + 1e-5
+    assert (np.diff(limit_shadow_gain(down, 3.0)[:5, 0, 0, 0]) < 0).all()
