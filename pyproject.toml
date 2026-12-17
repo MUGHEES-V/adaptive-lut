@@ -1,0 +1,30 @@
+[project]
+name = "adaptivelut"
+version = "0.1.0"
+description = "Per-photo 3D lookup table correction after Zeng et al. (TPAMI 2020), written from scratch: own trilinear interpolation, a small predictor, signed strength controls and a measured limit on banding."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Muhammad Mughees Ul Haq" }]
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.24", "pillow>=10", "onnxruntime>=1.17"]
+
+[project.optional-dependencies]
+train = ["torch>=2.2", "onnx>=1.15", "scikit-image>=0.22"]
+dev = ["pytest>=8", "torch>=2.2", "onnx>=1.15", "scikit-image>=0.22"]
+
+[project.scripts]
+adaptive-lut = "adaptivelut.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/MUGHEES-V/adaptive-lut"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["adaptivelut"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests", "tools"]
