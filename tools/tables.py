@@ -58,8 +58,9 @@ def main() -> int:
     ct = r["controls"]
     print(f"Controls on real tables: zero changes nothing on {ct['zero_identical']} of {n}; old scale byte-identical on {ct['legacy_identical']} of {n}; extremes safe on {ct['extremes_safe']} of {n}.")
 
-    p3, pn1 = paper["table_3_ours"], paper["table_2_ablation"]["N=1"]
-    print(f"\nPaper, {paper['setting']}\n  N=3: PSNR {p3['psnr']}, SSIM {p3['ssim']}, Delta E* {p3['delta_e']}; N=1 with CNN: {pn1['psnr']}, {pn1['ssim']}, {pn1['delta_e']}")
+    p3, pn1, pw = paper["table_3_ours"], paper["table_2_ablation"]["N=1"], paper["table_2_ablation"]["N=1 without CNN"]
+    print(f"\nPaper ({paper['source']}), {paper['setting']}\n  N=3 (Table 3): PSNR {p3['psnr']}, SSIM {p3['ssim']}, Delta E* {p3['delta_e']}\n"
+          f"  N=1 without the CNN, the nearest to my N = 1 (Table 2): {pw['psnr']}, {pw['ssim']}, {pw['delta_e']}; N=1 with the CNN: {pn1['psnr']}, {pn1['ssim']}, {pn1['delta_e']}")
     w = r["worst_vs_input"]
     print("Worst against the input (PSNR change, picture): " + ", ".join(f"{d:+.1f} {nm}" for d, nm in w))
 
