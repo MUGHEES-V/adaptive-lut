@@ -76,3 +76,16 @@ file size and parameter count, the paper's own figure (quoted from the paper, no
 
 `tools/evaluate.py` writes `results/heldout.json` and refuses to run if it exists. `--rehearsal` runs the same code on the
 tuning pictures and writes `results/rehearsal.json`. Nothing is changed after the held-out run.
+
+## After tuning and the rehearsal (written before the held-out run)
+
+- Training and tuning ran as planned (30,000 steps each, 3.8 and 2.4 minutes). The tuning rule chose a cap of 3.0
+  (`results/tuning.json`, `tools/frozen.json`). Mean tuning PSNR with that cap was 0.03 dB below no cap. The cap of 2.0 missed
+  the 0.05 dB allowance by 0.003 dB.
+- The rehearsal (`results/rehearsal.json`, the 250 tuning pictures) found one fault in my own check for mark 11: it compared
+  the output with a table that had not had its entries clamped to 0..1, so it reported 1 of 250. I fixed the check to
+  compare against the clamped table and reran. Marks and code under test were not changed. The first attempt's output is
+  not kept in the repository.
+- The rehearsal also shows what to expect for marks 7 and 9: on tuning pictures the cap lowers the dark-corner banding score
+  by about 13 percent (mark 7 asks for 30) and raises the score just above the corner by about 0.12 (mark 9 allows 0.1).
+  I am not changing the marks or the cap. If the held-out run gives the same, those two are missed and reported as missed.

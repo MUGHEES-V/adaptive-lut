@@ -40,7 +40,7 @@ def stats(a, b):
 def checks(img, onnx: OnnxPredictor, cap) -> dict:
     """The control checks on one picture, using its own predicted table."""
     raw, _ = onnx.predict(img)
-    base = correct(img, raw)
+    base = correct(img, np.clip(raw, 0.0, 1.0))  # the pipeline clamps the table's entries first
     zero = correct(img, finalise_lut(raw, 1.0, 0, 0, 0)).tobytes() == base.tobytes()
     clean = finalise_lut(raw)
     legacy = correct(img, apply_controls_legacy(clean, *LEGACY)).tobytes() == correct(img, apply_controls(clean, *SIGNED)).tobytes()
