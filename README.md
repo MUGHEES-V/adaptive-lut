@@ -142,10 +142,11 @@ python -m pytest
 python tools/mutants.py      # breaks the code in 54 ways and checks that the tests notice each one
 ```
 
-74 tests, with no network, dataset or graphics card, and 54 of 54 deliberate mistakes caught. They include: the identity
+75 tests, with no network, dataset or graphics card, and 54 of 54 deliberate mistakes caught. They include: the identity
 table returns its input; grid points return their entry; NumPy against PyTorch against `grid_sample`; zero controls
 return the table untouched; the old scale gives byte-identical output; extremes and flat black, grey and white frames never
-give NaN or out-of-range values; the cap holds on 30 random tables; the command line on an exported untrained model.
+give NaN or out-of-range values; the cap holds on 30 random tables; the command line on an exported untrained model;
+the command line's modules load without PyTorch.
 
 To repeat the measurements: `tools/fetch_data.py`, `tools/prepare.py`, `tools/train.py` (`--count 3` and `--count 1`),
 `tools/export_model.py`, `tools/tune.py`, `tools/evaluate.py`, `tools/tables.py`. `tools/fetch_photos.py` and
@@ -153,8 +154,11 @@ To repeat the measurements: `tools/fetch_data.py`, `tools/prepare.py`, `tools/tr
 
 ## What was run, December 2026
 
-- 74 tests and 54 of 54 mutants, on Windows with Python 3.12. The workflow in `.github/workflows/test.yml` (Python 3.11
+- 75 tests and 54 of 54 mutants, on Windows with Python 3.12. The workflow in `.github/workflows/test.yml` (Python 3.11
   and 3.13) has not yet run on GitHub.
+- After the held-out run, one fix that changes no figure: the command line loaded PyTorch through the thumbnail function,
+  which the base install does not have. The function moved, unchanged, to `thumb.py`, and a test now checks that the
+  command line's modules load without PyTorch. The command line was then run once by hand with the trained model.
 - Two short pilot runs (2,000 steps) on the tuning pictures before the marks were written; then two training runs of 30,000
   steps (3.8 and 2.4 minutes); tuning of one setting on 250 pictures (`results/tuning.json`); a rehearsal on those
   pictures (`results/rehearsal.json`) that caught a fault in my own check for mark 11; the held-out run once
@@ -167,7 +171,7 @@ the split against the paper's list, the cap on real photos beyond the one drawn 
 
 ## Where this comes from
 
-I worked on photo correction for an estate-agency platform. This is a rebuild written from scratch on public data. It has
+I worked on photo correction for a property-media platform. This is a rebuild written from scratch on public data. It has
 no code, pictures or figures from that work.
 
 ## Credits

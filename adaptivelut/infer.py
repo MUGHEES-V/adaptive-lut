@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from .predictor import thumbnail
+from .thumb import thumbnail
 
 
 class OnnxPredictor:

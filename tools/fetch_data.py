@@ -22,7 +22,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
-BASE = "https://huggingface.co/datasets/Vicky0522/MIT-Adobe5k-for-RSFNet/resolve/main/"
+BASE = "https://huggingface.co/datasets/Vicky0522/MIT-Adobe5k-for-RSFNet/resolve/de2c50501b7f37cb2318a9c76e46f759aeecb37b/"
 FILES = {
     "zeroed_as_shot.zip": "cd61113b2d54e8c54510cb25c86603ab7e974621c8ae78b04a3fbef61b6f9f45",
     "expertC.zip": "ae63f673e51d11db69a42137d19bf714dc39615bcf4387cdae7beda4ff400c2f",

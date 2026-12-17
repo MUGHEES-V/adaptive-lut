@@ -69,7 +69,7 @@ MUTANTS = [
     ('cli.py', 'except (ValueError, OSError) as e:', 'except ValueError as e:', 'a file that is not a picture crashes'),
     ('predictor.py', 'nn.init.constant_(self.head.bias, 1.0 / count)', 'nn.init.constant_(self.head.bias, 1.0)', 'the weights start too large'),
     ('predictor.py', 'return torch.ones(thumb.shape[0], 1, device=thumb.device)', 'return torch.zeros(thumb.shape[0], 1, device=thumb.device)', 'the one-table model returns a black table'),
-    ('predictor.py', '(np.asarray(small, dtype=np.float32) / 255.0).transpose(2, 0, 1).copy()', '(np.asarray(small, dtype=np.float32) / 255.0).transpose(2, 1, 0).copy()', 'the thumbnail is turned on its side'),
+    ('thumb.py', '(np.asarray(small, dtype=np.float32) / 255.0).transpose(2, 0, 1).copy()', '(np.asarray(small, dtype=np.float32) / 255.0).transpose(2, 1, 0).copy()', 'the thumbnail is turned on its side'),
     ('export.py', 'dynamic_axes={"thumb": {0: "batch"}, "lut": {0: "batch"}, "weights": {0: "batch"}}', 'dynamic_axes=None', 'the exported model takes one picture only'),
     ('infer.py', 'return lut[0], w[0]', 'return lut[0], w[0] * 0', 'the weights are lost'),
 ]

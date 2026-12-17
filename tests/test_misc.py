@@ -1,3 +1,6 @@
+import subprocess
+import sys
+
 import numpy as np
 import pytest
 import torch
@@ -124,3 +127,10 @@ def test_zero_controls_leave_even_a_bad_table_alone():
     from adaptivelut.controls import apply_controls
     lut = np.random.default_rng(0).random((5, 5, 5, 3)).astype(np.float32) * 3 - 1
     np.testing.assert_array_equal(apply_controls(lut), lut)
+
+
+def test_command_line_path_needs_no_torch():
+    """The command line must run with the base install (NumPy, Pillow, ONNX Runtime), which has no PyTorch."""
+    code = ("import sys, adaptivelut.cli, adaptivelut.infer, adaptivelut.render, adaptivelut.thumb; "
+            "sys.exit(1 if 'torch' in sys.modules else 0)")
+    assert subprocess.run([sys.executable, "-c", code]).returncode == 0
