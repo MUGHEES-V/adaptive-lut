@@ -2,11 +2,10 @@
 
     python tools/clip.py --photos photos --model runs/n3/predictor.onnx --out media/clip.gif --mp4 clip.mp4
 
-It uses the photos of tools/demo.py and nothing else, with the same dull stand-ins and the same frozen shadow cap. The
-three dull stand-ins of the first README picture come first, each wiped from the input to the corrected picture. The
-last beat is the failure picture: of the five photos, the one that the table changes most when it is sent in as it is
-(the same rule as demo.py, mean absolute change), wiped from the photo as published to the corrected one. Every
-picture is the predictor's own output, and the pace is set for reading, not the speed of the tool. Needs Pillow and
+It uses the photos of tools/demo.py and nothing else, with the same dull stand-ins and the same frozen shadow cap: the
+three dull stand-ins of the first README picture, each wiped from the input to the corrected picture. The failure
+picture is left to the README. Every picture is the predictor's own output, and the pace is set for reading, not the
+speed of the tool. Needs Pillow and
 ffmpeg, which the package does not.
 """
 from __future__ import annotations
@@ -27,17 +26,14 @@ from adaptivelut.render import correct, finalise_lut
 
 ROOT = Path(__file__).resolve().parent.parent
 GOOD = ("room-a", "house-a", "room-d")  # the rows of before-after.jpg, in order
-CANDIDATES = ("room-a", "room-f", "house-a", "room-d", "sky-a")  # the photos that demo.py ranks for failure.jpg
 DARK = (24, 20, 17)
 FADE = 0.2
 # One scene per photo: (start, end, first caption, second caption), seconds. Each scene holds the first picture, wipes
 # over 0.8 s, then holds the second. The captions switch at the wipe.
 SCENES = [(0.0, 2.8, "A dull, dark stand-in input", "After the predicted table"),
           (2.8, 5.2, "Another dull input", "After the predicted table"),
-          (5.2, 7.6, "Another dull input", "After the predicted table"),
-          (7.6, 10.6, "Where it fails: a good photo as it is", "It adds a stronger yellow cast")]
+          (5.2, 8.0, "Another dull input", "After the predicted table")]
 WIPE_AT, WIPE = 1.0, 0.8  # seconds after the start of a scene to the start of the wipe, and its length
-LAST_WIPE_AT = 1.2  # the same, for the last scene
 END = SCENES[-1][1]
 
 
@@ -63,7 +59,7 @@ def frame_at(t, scenes, width, height, area, fonts):
     index = next(i for i, s in enumerate(SCENES) if t < s[1])
     start, end, cap_a, cap_b = SCENES[index]
     first, second, credit = scenes[index]
-    at = LAST_WIPE_AT if index == len(SCENES) - 1 else WIPE_AT
+    at = WIPE_AT
     p = ease((t - start - at) / WIPE)
     a, b = fit(first, (width, area)), fit(second, (width, area))
     edge = round(p * width)
@@ -119,16 +115,6 @@ def main() -> int:
         dull = flat(orig)
         lut, _ = onnx.predict(dull)
         scenes.append((dull, correct(dull, finalise_lut(lut, shadow_limit=cap)), credit_of(credits, name)))
-    ranked = []
-    for name in CANDIDATES:
-        orig = load(photos / f"{name}.jpg")
-        lut, _ = onnx.predict(orig)
-        res = correct(orig, finalise_lut(lut, shadow_limit=cap))
-        ranked.append((float(np.abs(res.astype(int) - orig).mean()), name, orig, res))
-    ranked.sort(key=lambda r: -r[0])
-    _, name, orig, res = ranked[0]
-    print("failure photo:", name)
-    scenes.append((orig, res, credit_of(credits, name)))
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:

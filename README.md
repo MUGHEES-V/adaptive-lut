@@ -3,12 +3,11 @@
 Correct a photo's exposure and colour with a 3D lookup table that a small network predicts from the photo itself, then
 adjust it with signed strength controls and a limit on how steeply the table lifts shadows.
 
-![Three dull photos wiped to their corrected versions, then a good bathroom photo to a yellower one](media/clip.gif)
+![Three dull photos wiped to their corrected versions](media/clip.gif)
 
 Made by [`tools/clip.py`](tools/clip.py) from the model's own outputs on the demonstration photos: the three dull
-stand-ins of the first picture below, each wiped from the input to the corrected picture, then the well-exposed photo
-that the table changes most when it is sent in as it is (the rule of `tools/demo.py`, the top row of the failure
-picture), wiped from the published photo to the corrected one. The left side of a wipe is the result. The pace is set
+stand-ins of the first picture below, each wiped from the input to the corrected picture. The left side of a wipe is
+the result. The pace is set
 for reading, not the speed of the tool.
 
 ![Three dull, dark stand-ins for raw renderings, the same pictures after the predicted table, and the published photos](media/before-after.jpg)
