@@ -3,6 +3,14 @@
 Correct a photo's exposure and colour with a 3D lookup table that a small network predicts from the photo itself, then
 adjust it with signed strength controls and a limit on how steeply the table lifts shadows.
 
+![Three dull photos wiped to their corrected versions, then a good bathroom photo to a yellower one](media/clip.gif)
+
+Made by [`tools/clip.py`](tools/clip.py) from the model's own outputs on the demonstration photos: the three dull
+stand-ins of the first picture below, each wiped from the input to the corrected picture, then the well-exposed photo
+that the table changes most when it is sent in as it is (the rule of `tools/demo.py`, the top row of the failure
+picture), wiped from the published photo to the corrected one. The left side of a wipe is the result. The pace is set
+for reading, not the speed of the tool.
+
 ![Three dull, dark stand-ins for raw renderings, the same pictures after the predicted table, and the published photos](media/before-after.jpg)
 
 The middle column uses the frozen shadow cap of 3.0 (`--shadow-limit 3`). The command line applies no cap unless asked,
@@ -154,7 +162,7 @@ the command line's modules load without PyTorch.
 
 To repeat the measurements: `tools/fetch_data.py`, `tools/prepare.py`, `tools/train.py` (`--count 3` and `--count 1`),
 `tools/export_model.py`, `tools/tune.py`, `tools/evaluate.py`, `tools/tables.py`. `tools/fetch_photos.py` and
-`tools/demo.py` make the pictures above.
+`tools/demo.py` make the pictures above, and `tools/clip.py` (needs Pillow and ffmpeg) makes the clip.
 
 ## What was run, December 2026
 
@@ -194,7 +202,8 @@ no code, pictures or figures from that work.
   `house-a` [Camp-Schweller House](https://commons.wikimedia.org/wiki/File%3ACamp-Schweller_House%2C_Main_Street%2C_Wellington%2C_OH_-_54431365212.jpg) by w_lemay, CC BY-SA 2.0;
   `room-d` [Sustainable Kitchen](https://commons.wikimedia.org/wiki/File%3ASustainable_Kitchen_-_Flickr_-_Jeremy_Levine_Design.jpg) by Jeremy Levine, CC BY 2.0;
   `sky-a` [A dip in the road in Färlev](https://commons.wikimedia.org/wiki/File%3AA_dip_in_the_road_in_F%C3%A4rlev.jpg) by W.carter, CC0.
-  The three pictures in `media/` are changed from these photos. `before-after.jpg` and `failure.jpg` use CC BY-SA 2.0 and
+  The three pictures and the clip in `media/` are changed from these photos (changes: dulled, cropped, scaled, corrected,
+  recompressed as JPEG or GIF, captions added). `before-after.jpg`, `failure.jpg` and `clip.gif` use CC BY-SA 2.0 and
   CC BY 2.0 photos and are under CC BY-SA 2.0; `banding.jpg` uses the CC0 photo.
 
 The code is under the [MIT licence](LICENSE).
